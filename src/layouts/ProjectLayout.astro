@@ -8,13 +8,15 @@ interface Props {
   date: string;
   caption?: string;
   tags?: string[];
+  /** Keep the page out of search results (the template page). */
+  noindex?: boolean;
 }
 
-const { title, slug, date, caption, tags = [] } = Astro.props;
+const { title, slug, date, caption, tags = [], noindex = false } = Astro.props;
 const hasMedia = Astro.slots.has('media');
 ---
 
-<Layout title={`${title} - Project`} active="projects">
+<Layout title={`${title} - Project`} active="projects" noindex={noindex}>
   <main class="page">
     <div class="wrap">
       <header class="page-head">

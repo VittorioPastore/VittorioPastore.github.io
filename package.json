@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^3.0.9",
+    "@astrojs/sitemap": "^3.7.7",
     "@astrojs/tailwind": "^5.1.0",
     "@fontsource-variable/google-sans": "^5.3.2",
     "@fontsource-variable/google-sans-code": "^5.3.2",

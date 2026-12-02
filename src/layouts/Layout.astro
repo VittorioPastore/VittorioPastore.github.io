@@ -7,12 +7,15 @@ interface Props {
   description?: string;
   /** The nav entry to mark as current on pages that are not the home page. */
   active?: string;
+  /** Keep the page out of search results: the boot menu, the project template, the 404 page. */
+  noindex?: boolean;
 }
 
 const {
   title,
-  description = "Vittorio Pastore's personal website and portfolio showcasing robotics engineering projects and skills",
+  description = "Robotics projects, papers and posts by Vittorio Pastore, on reinforcement learning and control for legged robots.",
   active,
+  noindex = false,
 } = Astro.props;
 
 const links = [
@@ -61,8 +64,11 @@ const isHome = Astro.url.pathname === '/';
     <title>{title}</title>
 
     <meta name="description" content={description} />
-    <meta name="keywords" content="software engineer, full stack developer, AI, Reinforcement Learning, software development, portfolio" />
+    <meta name="keywords" content="Vittorio Pastore, robotics, reinforcement learning, whole-body control, humanoid robots, legged robots, model predictive control" />
     <meta name="author" content="Vittorio Pastore" />
+    {noindex
+      ? <meta name="robots" content="noindex" />
+      : <link rel="canonical" href={new URL(Astro.url.pathname, site).href} />}
     {isHome && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
 
   </head>
