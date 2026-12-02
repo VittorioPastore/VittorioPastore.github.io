@@ -24,6 +24,29 @@ const links = [
   { id: 'resume', label: 'Resume', href: '/resume' },
 ];
 const year = new Date().getFullYear();
+
+// Who the site is about, for search engines: a schema.org Person that ties this domain to the same person's
+// profiles elsewhere (sameAs). It goes on the home page only, the page that is about him.
+const site = Astro.site?.origin ?? 'https://www.vittoriopastore.com';
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site}/#person`,
+  name: 'Vittorio Pastore',
+  url: `${site}/`,
+  image: `${site}/headshot.jpg`,
+  jobTitle: 'Member of Technical Staff',
+  description: 'Robotics engineer working on reinforcement learning and whole-body control for humanoid robots.',
+  worksFor: { '@type': 'Organization', name: 'Foundation Robotics', url: 'https://foundation.bot' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Virginia Tech', sameAs: 'https://www.vt.edu' },
+  knowsAbout: ['Reinforcement Learning', 'Whole-Body Control', 'Model Predictive Control', 'Legged Robots', 'Humanoid Robots'],
+  sameAs: [
+    'https://github.com/VittorioPastore',
+    'https://www.linkedin.com/in/vittorio-pastore-6474691b1/',
+    'https://scholar.google.com/citations?user=htLZlWsAAAAJ',
+  ],
+};
+const isHome = Astro.url.pathname === '/';
 ---
 
 <!doctype html>
@@ -40,6 +63,7 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <meta name="keywords" content="software engineer, full stack developer, AI, Reinforcement Learning, software development, portfolio" />
     <meta name="author" content="Vittorio Pastore" />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
 
   </head>
 
